@@ -1,0 +1,103 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "core": {
+    "background": {
+      "value": "#141414",
+      "role": "background",
+      "name": "foreground"
+    },
+    "text-primary": {
+      "value": "#ffffff",
+      "role": "text-primary",
+      "name": "theme-color"
+    },
+    "surface": {
+      "value": "#15242d",
+      "role": "surface"
+    },
+    "text-muted": {
+      "value": "#757575",
+      "role": "text-muted"
+    },
+    "border": {
+      "value": "#2e2e2e",
+      "role": "border",
+      "name": "tp-button-background-color"
+    }
+  },
+  "status": {
+    "success": {
+      "value": "#1c4c11",
+      "role": "success"
+    },
+    "warning": {
+      "value": "#452e00",
+      "role": "warning"
+    },
+    "danger": {
+      "value": "#d97757",
+      "role": "danger"
+    }
+  },
+  "extended": {
+    "color-021542": {
+      "value": "#021542",
+      "role": "info"
+    },
+    "color-black": {
+      "value": "#000000",
+      "role": "unknown",
+      "name": "color-black"
+    },
+    "color-362411": {
+      "value": "#362411",
+      "role": "unknown"
+    },
+    "tp-monitor-foreground-color": {
+      "value": "#9d9690",
+      "role": "unknown",
+      "name": "tp-monitor-foreground-color"
+    },
+    "color-f2f3f1": {
+      "value": "#f2f3f1",
+      "role": "unknown"
+    },
+    "tp-button-foreground-color": {
+      "value": "#d7d7d7",
+      "role": "unknown",
+      "name": "tp-button-foreground-color"
+    },
+    "tp-container-background-color": {
+      "value": "#1f1f1f",
+      "role": "unknown",
+      "name": "tp-container-background-color"
+    },
+    "tp-button-background-color-active": {
+      "value": "#4b4b4b",
+      "role": "unknown",
+      "name": "tp-button-background-color-active"
+    },
+    "color-bccad3": {
+      "value": "#bccad3",
+      "role": "unknown"
+    },
+    "color-3155c6": {
+      "value": "#3155c6",
+      "role": "unknown"
+    },
+    "tp-input-foreground-color": {
+      "value": "#e7e7e7",
+      "role": "unknown",
+      "name": "tp-input-foreground-color"
+    },
+    "tp-button-background-color-focus": {
+      "value": "#3b3b3b",
+      "role": "unknown",
+      "name": "tp-button-background-color-focus"
+    }
+  },
+  "meta": {
+    "theme": "dark",
+    "extracted": "2026-08-16"
+  }
+}

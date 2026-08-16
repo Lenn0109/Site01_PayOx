@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayBox — Connect your AI to your wallet, cards, &amp; credentials</title>
+<meta name="description" content="PayBox is the first non-custodial wallet your AI apps can operate on your behalf. Vault once, then grant any model, any chain, and any app scoped, revocable access.">
+<meta name="theme-color" content="#f7f8f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23141414' d='M16 2l12 7v14l-12 7L4 23V9z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.6' d='M16 16l12-7M16 16v14M16 16L4 9'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/sons-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/paybox.css">
+<style>html{scroll-behavior:auto}.reveal{opacity:1!important;transform:none!important}</style>
+<script>addEventListener('load',function(){window.scrollTo(0,1000)})</script>
+</head>
+<body>
+
+<!-- Icon sprite ------------------------------------------------------- -->
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M16 2l12 7v14l-12 7L4 23V9z"/>
+      <path fill="none" stroke="#fff" stroke-width="1.7" d="M16 16l12-7M16 16v14M16 16L4 9"/>
+    </symbol>
+    <symbol id="i-claude" viewBox="0 0 24 24">
+      <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-openai" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="12" cy="12" r="4.4"/>
+        <path d="M12 3.6a5 5 0 0 1 4.8 3.6M20 9.4a5 5 0 0 1-1.6 5.8M17.2 19.6a5 5 0 0 1-5.8.6M6.8 19.6a5 5 0 0 1-2.6-5.3M4 9.4a5 5 0 0 1 3.6-4.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-gemini" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2l2.2 6.4L21 11l-6.8 2.6L12 22l-2.2-8.4L3 11l6.8-2.6z"/>
+    </symbol>
+    <symbol id="i-perplexity" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="12" cy="12" r="8.4"/>
+        <path d="M6 18L18 6"/>
+      </g>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16">
+      <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M8 2v12M2 8h12"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 16 16">
+      <rect x="5.75" y="1.75" width="4.5" height="8" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 14 14">
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 12V2m0 0L2.6 6.4M7 2l4.4 4.4"/>
+    </symbol>
+    <!-- Wireframe vault diagrams -->
+    <symbol id="w-shard" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="0.9">
+        <path d="M22 34h64v58H22zM22 34l16-12h64v58l-16 12M86 34l16-12M22 53h64M22 72h64M41 34v58M60 34v58M79 34v58"/>
+      </g>
+    </symbol>
+    <symbol id="w-bounds" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="0.9">
+        <path d="M24 36h60v56H24zM24 36l18-14h60v56l-18 14M84 36l18-14M24 64h60M54 36v56"/>
+      </g>
+    </symbol>
+    <symbol id="w-noaccess" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="0.9">
+        <path d="M30 34h56v58H30zM30 34l14-12h56v58l-14 12M86 34l14-12M30 48h56M30 62h56M30 76h56"/>
+      </g>
+    </symbol>
+    <symbol id="w-approve" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="0.9">
+        <path d="M26 36h58v56H26zM26 36l16-14h58v56l-16 14M84 36l16-14M26 64h58M55 64v28"/>
+      </g>
+    </symbol>
+    <!-- Ecosystem glyphs -->
+    <symbol id="g-1" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l7 10.2-7 4.1-7-4.1z"/><path fill="currentColor" opacity=".6" d="M12 22l7-8-7 4.1L5 14z"/></symbol>
+    <symbol id="g-2" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"/><rect x="3" y="10.5" width="18" height="3" rx="1.5"/><rect x="3" y="16" width="18" height="3" rx="1.5"/></g></symbol>
+    <symbol id="g-3" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 4v16M13 4v16M7 8h6a3 3 0 0 1 0 6H7m0 0h7a3 3 0 0 1 0 6H7"/></symbol>
+    <symbol id="g-4" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="9" r="2.6"/><circle cx="11" cy="18" r="2.6"/></g><path fill="none" stroke="currentColor" stroke-width="1.2" d="M8 8.5l8 .8M16.6 11.3L12.4 15.6M9 16.4L7.2 9.4"/></symbol>
+    <symbol id="g-5" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 15a9 9 0 0 1 18 0"/><g fill="currentColor"><circle cx="8" cy="15" r="1.6"/><circle cx="12" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/></g></symbol>
+    <symbol id="g-6" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 18c4-9 10-13 16-13M6 20c3.4-7.4 8.4-11 14-11.4M9 21c2.6-5.2 6.4-8 11-8.4"/></g></symbol>
+    <symbol id="g-7" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l9 18H3z"/></symbol>
+    <symbol id="g-8" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.6 2.3 3.4-.7.9 3.3 2.8 2-1.7 3 1.7 3-2.8 2-.9 3.3-3.4-.7L12 22l-2.6-2.3-3.4.7-.9-3.3-2.8-2 1.7-3-1.7-3 2.8-2 .9-3.3 3.4.7z"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></symbol>
+    <symbol id="g-9" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.6"/><ellipse cx="12" cy="12" rx="3.4" ry="8.6"/></g></symbol>
+    <symbol id="g-10" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 9l8-5 8 5v6l-8 5-8-5z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 4v16M4 9l16 6M20 9L4 15"/></symbol>
+    <!-- PLACEHOLDER-SPRITE -->
+  </defs>
+</svg>
+<!-- Navigation ---------------------------------------------------------- -->
+<header class="nav" id="nav">
+  <a class="wordmark" href="#top" aria-label="PayBox — home">
+    <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-mark"/></svg>
+    <span class="wordmark-text">PayBox</span>
+  </a>
+
+  <nav class="model-switch" aria-label="Connected AI apps">
+    <button class="pill" type="button" aria-pressed="true" data-model="claude">
+      <span class="icon-roll" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><use href="#i-claude"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#i-claude"/></svg>
+      </span>
+      <span>Claude</span>
+    </button>
+    <button class="pill" type="button" aria-pressed="true" data-model="chatgpt">
+      <span class="icon-roll" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><use href="#i-openai"/></svg>
+        <svg viewBox="0 0 24 24"><use href="#i-openai"/></svg>
+      </span>
+      <span>ChatGPT</span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -------------------------------------------------------------- -->
+  <section class="hero" id="hero" aria-label="PayBox">
+    <h1 class="visually-hidden">PayBox — connect your AI to your wallet, cards, and credentials</h1>
+
+    <!-- Drop the reference footage in here when the asset is available:
+         <video class="hero-video" autoplay loop muted playsinline
+                poster="assets/img/hero-poster.webp">
+           <source src="assets/video/hero-cube.mp4" type="video/mp4">
+         </video> -->
+    <div class="hero-media hero-media--fallback" aria-hidden="true"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+
+    <div class="cube-stage" aria-hidden="true">
+      <div class="cube">
+        <span class="cube__face cube__face--front"></span>
+        <span class="cube__face cube__face--back"></span>
+        <span class="cube__face cube__face--right"></span>
+        <span class="cube__face cube__face--left"></span>
+        <span class="cube__face cube__face--top"></span>
+        <span class="cube__face cube__face--bottom"></span>
+      </div>
+    </div>
+  </section>
+  <div class="flow">
+
+    <!-- Connect ------------------------------------------------------- -->
+    <section class="section grid-page" id="any-model">
+      <div class="col-main">
+        <div class="connect-head reveal">
+          <h2>Trade, buy, book, &amp; pay,<br>all in one chat.</h2>
+          <div class="dots" role="tablist" aria-label="Connected app">
+            <button type="button" role="tab" aria-selected="false" aria-label="Step 1"></button>
+            <button type="button" role="tab" aria-selected="true" aria-label="Step 2"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Step 3"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Step 4"></button>
+          </div>
+        </div>
+
+        <div class="connect-panel reveal" data-delay="1">
+          <div class="connect-aside">
+            <span class="step">02</span>
+
+            <div class="chips" role="group" aria-label="Choose a model">
+              <button class="chip" type="button" aria-pressed="false" aria-label="ChatGPT">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-openai"/></svg>
+              </button>
+              <button class="chip" type="button" aria-pressed="true" aria-label="Claude">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-claude"/></svg>
+              </button>
+              <button class="chip" type="button" aria-pressed="false" aria-label="Gemini">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gemini"/></svg>
+              </button>
+              <button class="chip" type="button" aria-pressed="false" aria-label="Perplexity">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-perplexity"/></svg>
+              </button>
+            </div>
+
+            <div class="status">
+              <h3 data-connected-label>Claude Connected</h3>
+              <hr class="hairline">
+              <p class="note">Approved — key never seen.</p>
+            </div>
+          </div>
+
+          <div class="chat">
+            <p class="chat-brand">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-claude"/></svg>
+              <span data-connected-name>Claude</span>
+            </p>
+            <div class="chat-input">
+              <svg class="glyph" aria-hidden="true" viewBox="0 0 16 16"><use href="#i-plus"/></svg>
+              <span class="chat-input-scroll"><span data-typed>Pay this $9 invoice for me, confirm in P…</span><span class="caret" aria-hidden="true"></span></span>
+              <svg class="glyph" aria-hidden="true" viewBox="0 0 16 16"><use href="#i-mic"/></svg>
+              <button class="send" type="button" aria-label="Send">
+                <svg aria-hidden="true" viewBox="0 0 14 14"><use href="#i-send"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Use cases ----------------------------------------------------- -->
+    <section id="clients" aria-labelledby="clients-title">
+      <div class="grid-page">
+        <div class="col-main">
+          <h2 id="clients-title" class="visually-hidden">What your agent can do</h2>
+        </div>
+      </div>
+
+      <div class="rail" tabindex="0" role="region" aria-label="Use cases — scroll horizontally">
+        <article class="use-case reveal">
+          <div class="use-case__label"><i aria-hidden="true"></i><span>Dining</span></div>
+          <div class="use-case__media">
+            <div class="ph ph--dining" aria-hidden="true"></div>
+            <div class="bubble bubble--tl"><p>Book a table for four at Carbone, Friday 8pm.</p></div>
+          </div>
+          <p class="use-case__caption">Reserves and pays the deposit with a scoped virtual card — you approve once, in chat.</p>
+        </article>
+
+        <article class="use-case reveal" data-delay="1">
+          <div class="use-case__label"><i aria-hidden="true"></i><span>Crypto</span></div>
+          <div class="use-case__media">
+            <div class="ph ph--crypto" aria-hidden="true"></div>
+            <div class="bubble bubble--tl"><p>Convert $1k of my USDC to ETH.</p></div>
+          </div>
+          <p class="use-case__caption">A policy-signed transaction — the private key never leaves MPC.</p>
+        </article>
+
+        <article class="use-case reveal" data-delay="2">
+          <div class="use-case__label"><i aria-hidden="true"></i><span>Travel</span></div>
+          <div class="use-case__media">
+            <div class="ph ph--travel" aria-hidden="true"></div>
+            <div class="bubble bubble--tr"><p>Book the 9am SFO→JFK flight in my name.</p></div>
+          </div>
+          <p class="use-case__caption">Paid over x402 as travel services come online — new services every week.</p>
+        </article>
+
+        <article class="use-case reveal" data-delay="3">
+          <div class="use-case__label"><i aria-hidden="true"></i><span>Shopping</span></div>
+          <div class="use-case__media">
+            <div class="ph ph--shopping" aria-hidden="true"></div>
+            <div class="bubble bubble--bl"><p>Reorder the running shoes I bought in March, half size up.</p></div>
+          </div>
+          <p class="use-case__caption">Pays with a one-time virtual card scoped to the merchant &amp; amount.</p>
+        </article>
+
+        <article class="use-case reveal" data-delay="3">
+          <div class="use-case__label"><i aria-hidden="true"></i><span>Agents</span></div>
+          <div class="use-case__media">
+            <div class="ph ph--agents" aria-hidden="true"></div>
+            <div class="bubble bubble--tr"><p>Research competitors — spend up to $5 on search and scraping.</p></div>
+          </div>
+          <p class="use-case__caption">The agent pays per call from your wallet. No API key to vault, a cap you set.</p>
+        </article>
+      </div>
+    </section>
+    <!-- One vault ----------------------------------------------------- -->
+    <section class="section grid-page" id="one-vault">
+      <div class="col-main">
+        <h2 class="reveal">The first non-custodial wallet your<br>AI apps can operate on your behalf.</h2>
+        <p class="lead reveal" data-delay="1" style="max-width:60ch;padding-block:var(--s-6) var(--s-12)">
+          World-class, enterprise-grade cryptographic primitives and security.
+        </p>
+
+        <div class="card-row">
+          <article class="card reveal">
+            <p>Keys are sharded and secured.</p>
+            <div class="card__figure"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#w-shard"/></svg></div>
+          </article>
+          <article class="card reveal" data-delay="1">
+            <p>Policies set clear boundaries.</p>
+            <div class="card__figure"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#w-bounds"/></svg></div>
+          </article>
+          <article class="card reveal" data-delay="2">
+            <p>Agents never have access to keys.</p>
+            <div class="card__figure"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#w-noaccess"/></svg></div>
+          </article>
+          <article class="card reveal" data-delay="3">
+            <p>Automated or manually approved workflows.</p>
+            <div class="card__figure"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#w-approve"/></svg></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audited ------------------------------------------------------- -->
+    <section class="section-tight grid-page" id="audited">
+      <div class="col-main">
+        <h2 class="reveal" style="padding-bottom:var(--s-12)">Cryptography code audited by:</h2>
+        <!-- Swap these logotypes for the auditors' own SVG marks. -->
+        <div class="logo-row">
+          <div class="logo-card reveal"><span>AICPA &amp; CIMA</span></div>
+          <div class="logo-card reveal" data-delay="1"><span>Trail of Bits</span></div>
+          <div class="logo-card reveal" data-delay="2"><span>NCC Group</span></div>
+        </div>
+        <hr class="hairline" style="margin-top:var(--s-12)">
+      </div>
+    </section>
+    <!-- Every app ----------------------------------------------------- -->
+    <section class="section grid-page" id="every-app">
+      <div class="col-main">
+        <h2 class="reveal" style="padding-bottom:var(--s-16)">Every app, one wallet.</h2>
+        <div class="tile-grid reveal" data-delay="1" aria-label="Supported chains, apps and exchanges" role="img">
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-1"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-2"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-3"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-4"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-5"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-6"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-7"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-8"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-9"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-10"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-9"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-4"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-1"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-8"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-2"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-5"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-6"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-7"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-3"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-10"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-7"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-9"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-5"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-1"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-4"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-10"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-2"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-8"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-6"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-3"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-6"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-3"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-1"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-7"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-9"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-2"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-5"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-4"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-10"/></svg></span>
+          <span class="tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#g-8"/></svg></span>
+        </div>
+      </div>
+    </section>
+    <!-- No lock in ---------------------------------------------------- -->
+    <section class="section grid-page" id="no-lock-in">
+      <div class="col-main">
+        <h2 class="reveal">No lock in.</h2>
+        <p class="lead reveal" data-delay="1" style="max-width:56ch;padding-block:var(--s-6) var(--s-12)">
+          An open, non-custodial control plane — vault once, then grant any AI model,
+          any chain, and any app or exchange scoped, revocable access.
+        </p>
+
+        <div class="numbered-row" style="padding-bottom:var(--s-4)">
+          <article class="numbered reveal">
+            <header><b>01</b> Any model.</header>
+            <div class="chips">
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-claude"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-openai"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-gemini"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-perplexity"/></svg></span>
+            </div>
+          </article>
+          <article class="numbered reveal" data-delay="1">
+            <header><b>02</b> Any chain.</header>
+            <div class="chips">
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-1"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-2"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-3"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-4"/></svg></span>
+            </div>
+          </article>
+          <article class="numbered reveal" data-delay="2">
+            <header><b>03</b> Any app and exchange.</header>
+            <div class="chips">
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-9"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-10"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-5"/></svg></span>
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#g-6"/></svg></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="split">
+          <article class="split__copy reveal">
+            <h3>Open by design.</h3>
+            <p>PayBox doesn't replace your wallet, exchange, or chain — it gives your
+              agents scoped, revocable access to the ones you already use.</p>
+            <footer>
+              <p>PCI DSS 4.0.1 compliant.</p>
+              <p>From the team behind MoonPay.</p>
+            </footer>
+          </article>
+          <div class="split__media reveal" data-delay="1" aria-hidden="true">
+            <div class="ph ph--open"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.flow -->
+</main>
+<!-- Footer -------------------------------------------------------------- -->
+<footer class="site-footer" id="footer" data-invert-nav>
+  <h2>Give your agent a wallet<br>it can actually use.</h2>
+
+  <div class="footer-media">
+    <!-- Same swap as the hero: drop a looping mp4 in here when available. -->
+    <div class="cube-stage" aria-hidden="true">
+      <div class="cube">
+        <span class="cube__face cube__face--front"></span>
+        <span class="cube__face cube__face--back"></span>
+        <span class="cube__face cube__face--right"></span>
+        <span class="cube__face cube__face--left"></span>
+        <span class="cube__face cube__face--top"></span>
+        <span class="cube__face cube__face--bottom"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <nav class="footer-links" aria-label="Legal and support">
+      <a href="#footer">Support</a>
+      <a href="#footer">Privacy Policy</a>
+      <a href="#footer">Terms &amp; Conditions</a>
+      <span>© 2026 MoonPay Inc</span>
+    </nav>
+    <span class="wordmark">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-mark"/></svg>
+      <span class="wordmark-text">PayBox</span>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/paybox.js" defer></script>
+</body>
+</html>

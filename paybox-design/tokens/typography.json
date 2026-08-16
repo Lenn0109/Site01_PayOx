@@ -1,0 +1,77 @@
+{
+  "families": [
+    "sons",
+    "SFMono-Regular"
+  ],
+  "scale": {
+    "heading-1": {
+      "fontFamily": "sons",
+      "fontSize": "clamp(48px,3.333vw,64px)",
+      "fontWeight": "700",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "heading-2": {
+      "fontFamily": "sons",
+      "fontSize": "42px",
+      "fontWeight": "700",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "heading-3": {
+      "fontFamily": "sons",
+      "fontSize": "36px",
+      "fontWeight": "700",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "body": {
+      "fontFamily": "SFMono-Regular",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "caption": {
+      "fontFamily": "SFMono-Regular",
+      "fontSize": "clamp(1.0625rem,1.25vw,1.5rem)",
+      "fontWeight": "400",
+      "lineHeight": null,
+      "source": "css"
+    },
+    "code": {
+      "fontFamily": "SFMono-Regular",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": null,
+      "source": "css"
+    }
+  },
+  "fontFaces": [
+    {
+      "family": "sons",
+      "src": "https://paybox.sh/_next/static/media/Sohne_Buch-s.p.3flf5ur6f1trp.woff2",
+      "format": "woff2",
+      "weight": "400"
+    },
+    {
+      "family": "sohneSchmal",
+      "src": "https://paybox.sh/_next/static/media/SohneSchmal_Kraftig-s.2_mxf4j-w2eb7.woff2",
+      "format": "woff2",
+      "weight": "500"
+    },
+    {
+      "family": "sohneMono",
+      "src": "https://paybox.sh/_next/static/media/SohneMono_Buch-s.25jdrhq18u3s0.woff2",
+      "format": "woff2",
+      "weight": "400"
+    }
+  ],
+  "rules": {
+    "maxSizesPerScreen": 4,
+    "headingWeightRange": "600-700",
+    "bodyWeight": 400,
+    "lineHeightBody": 1.5,
+    "lineHeightHeading": 1.2
+  }
+}
