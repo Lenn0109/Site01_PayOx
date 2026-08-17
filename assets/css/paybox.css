@@ -27,37 +27,58 @@
   font-display: swap;
 }
 
-/* 2. Tokens ------------------------------------------------------------- */
+/* 2. Tokens — Dark theme from paybox design system ---------------------- */
 :root {
-  /* Surfaces */
-  --page: #f7f8f5;
-  --wash-cool: #dff0ef;
-  --wash-warm: #f7f0dc;
-  --wash-neutral: #f2f4ea;
+  /* Core surfaces — dark theme */
+  --background: #141414;           /* Page background, darkest surface */
+  --surface: #15242d;              /* Card and panel backgrounds */
+  --text-primary: #ffffff;         /* Headings and body text */
+  --text-muted: #757575;           /* Captions, placeholders, secondary info */
+  --border: #2e2e2e;               /* Dividers, card borders, outlines */
 
-  /* Ink */
-  --ink: #141414;
-  --ink-on-dark: #ffffff;
-  --muted: #6f6a64;
-  --muted-on-dark: #9d9690;
+  /* Status colors */
+  --success: #1c4c11;              /* Success states, positive indicators */
+  --warning: #452e00;              /* Warning states, caution indicators */
+  --danger: #d97757;               /* Error states, destructive actions */
+  --info: #021542;                 /* Informational highlights */
 
-  /* Lines & cards */
-  --hairline: rgba(20, 20, 20, 0.08);
-  --hairline-strong: rgba(20, 20, 20, 0.2);
-  --card: #ffffff;
-  --card-veil: rgba(255, 255, 255, 0.5);
-  --card-border: rgba(239, 239, 239, 0.5);
-  --card-border-ink: rgba(0, 0, 0, 0.05);
-  --tile: rgba(255, 255, 255, 0.45);
-  --panel: #fcfcfc;
-  --panel-alt: #fafafa;
+  /* Accent */
+  --accent: #d97757;               /* Primary accent (danger color) */
 
-  /* Accent & status */
-  --accent: #d97757;
-  --brand-mark: #15242d;
-  --success: #1c4c11;
-  --warning: #452e00;
-  --info: #021542;
+  /* Brand mark */
+  --brand-mark: #15242d;           /* Used for small indicator dots */
+
+  /* Extended palette (from design tokens) */
+  --color-black: #000000;
+  --color-362411: #362411;
+  --tp-monitor-foreground: #9d9690;
+  --color-f2f3f1: #f2f3f1;
+  --tp-button-foreground: #d7d7d7;
+  --tp-container-bg: #1f1f1f;
+  --tp-button-bg-active: #4b4b4b;
+  --color-bccad3: #bccad3;
+  --color-3155c6: #3155c6;
+  --tp-input-foreground: #e7e7e7;
+  --tp-button-bg-focus: #3b3b3b;
+
+  /* CSS Variable Tokens from design system */
+  --tp-base-background-color: #141414f5;
+  --tp-button-background-color: #2e2e2e;
+  --tp-button-background-color-active: #474747;
+  --tp-button-background-color-focus: #3b3b3b;
+  --tp-button-background-color-hover: #3d3d3d;
+  --tp-button-foreground-color: #d9d9d9;
+  --tp-container-background-color: #1f1f1fcc;
+  --tp-container-background-color-active: #2b2b2bcc;
+  --tp-container-background-color-focus: #242424cc;
+  --tp-container-background-color-hover: #292929cc;
+  --tp-container-foreground-color: #b3b3b3;
+  --tp-groove-foreground-color: #333;
+  --tp-input-background-color: #242424;
+  --tp-input-background-color-active: #333;
+  --tp-input-background-color-focus: #2b2b2b;
+  --tp-input-background-color-hover: #2e2e2e;
+  --tp-input-foreground-color: #e6e6e6;
 
   /* Type */
   --font-sans: "sons", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -65,13 +86,11 @@
   --font-mono: "sohneMono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-cond: "sohneSchmal", var(--font-sans);
 
-  --t-h1: clamp(40px, 3.333vw, 64px);
-  --t-h2: clamp(32px, 2.917vw, 42px);
-  --t-h3: clamp(24px, 2.5vw, 36px);
-  /* Section leads measure 17px at 1440 — the same string is 510px wide in the
-     reference against 544px at 18px. */
-  --t-lead: clamp(17px, 1.18vw, 24px);
-  --t-body: clamp(16px, 1.25vw, 18px);
+  --t-h1: clamp(48px, 3.333vw, 64px);
+  --t-h2: 42px;
+  --t-h3: 36px;
+  --t-lead: clamp(1.0625rem, 1.25vw, 1.5rem);
+  --t-body: 18px;
   --t-card: clamp(16px, 1.146vw, 22px);
   --t-status: clamp(20px, 1.667vw, 24px);
   --t-code: 14px;
@@ -84,27 +103,59 @@
   --s-4: 16px;
   --s-5: 20px;
   --s-6: 24px;
+  --s-7: 28px;
   --s-8: 32px;
+  --s-10: 40px;
   --s-12: 48px;
+  --s-14: 56px;
   --s-16: 64px;
   --s-20: 80px;
   --s-24: 96px;
   --s-32: 128px;
   --page-pad: 24px;
 
-  /* Radius */
-  --r-xs: 2px;
-  --r-sm: 4px;
-  --r-md: 5px;
-  --r-lg: 8px;
-  --r-xl: 16px;
-  --r-2xl: 24px;
+  /* Radius — from design system scale */
+  --r-xs: 0.25rem;        /* 4px */
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 5px;
+  --r-xl: 8px;
+  --r-2xl: 10px;          /* Default card radius */
+  --r-3xl: 12px;
+  --r-4xl: 16px;
+  --r-5xl: 24px;
   --r-full: 999px;
+  --r-inherit: inherit;
 
-  /* Elevation */
-  --shadow-card: 0 5px 8px 0 rgba(0, 0, 0, 0.05);
-  --shadow-panel: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
-  --shadow-pill: 0 4px 12px 0 rgba(0, 0, 0, 0.06);
+  /* Elevation — from design system */
+  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / var(--glass-rim-top)),
+                   inset 1px 0 0 rgb(255 255 255 / var(--glass-rim-side)),
+                   inset 0 -1px 0 rgb(20 20 20 / var(--glass-rim-bottom)),
+                   0 1px 3px rgb(20 20 20 / var(--glass-shadow-opacity));
+
+  /* Glass rim opacity variables (need to be defined for shadow-raised) */
+  --glass-rim-top: 0.08;
+  --glass-rim-side: 0.06;
+  --glass-rim-bottom: 0.12;
+  --glass-shadow-opacity: 0.15;
+
+  /* Card specific shadows (lighter version) */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-panel: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  /* Z-Index Scale from design system */
+  --z-0: 0;
+  --z-1: 1;
+  --z-2: 2;
+  --z-5: 5;
+  --z-10: 10;
+  --z-20: 20;
+  --z-30: 30;
+  --z-40: 40;
+  --z-50: 50;
+  --z-100: 100;
+  --z-1000: 1000;
 
   /* Motion */
   --d-fast: 0.15s;
@@ -116,7 +167,22 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --icon-roll-duration: 360ms;
   --icon-roll-distance: 24px;
+
+  /* Extracted magic numbers from JS / layout */
+  --reveal-root-margin-bottom: -12%;
+  --nav-invert-root-margin: -104px 0px -100% 0px;
+  --typing-speed: 34ms;
+  --slide-interval: 5600ms;
+  --preloader-fade-delay: 3400ms;
+
+  /* Cube / 3D */
+  --cube-ratio: 20.8vw;
+  --cube-drift-duration: 32s;
+  --cube-rotate-x: -24deg;
+  --cube-rotate-y-start: 28deg;
+  --cube-rotate-y-end: 388deg;
 }
+
 /* 3. Base --------------------------------------------------------------- */
 *,
 *::before,
@@ -131,8 +197,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--page);
-  color: var(--ink);
+  background: var(--background);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: var(--t-body);
   line-height: 1.5;
@@ -141,19 +207,7 @@ body {
   overflow-x: hidden;
 }
 
-/* The page wash: cool at top-left, warm at bottom-right, near-white centre */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(58% 52% at 2% 4%, var(--wash-cool) 0%, rgba(223, 240, 239, 0) 62%),
-    radial-gradient(72% 62% at 98% 92%, var(--wash-warm) 0%, rgba(247, 240, 220, 0) 64%),
-    radial-gradient(52% 44% at 62% 44%, var(--wash-neutral) 0%, rgba(242, 244, 234, 0) 72%),
-    var(--page);
-}
+/* Page background is solid -- no gradient wash in dark theme */
 
 img,
 video,
@@ -166,7 +220,7 @@ canvas {
 a {
   color: inherit;
   text-decoration: none;
-  transition: all var(--d-mid) var(--ease-brand);
+  transition: color var(--d-mid) var(--ease-brand);
 }
 
 button {
@@ -179,6 +233,7 @@ button {
   outline: #101010 auto 1px;
   outline-offset: 2px;
 }
+
 /* 4. Layout primitives -------------------------------------------------- */
 /* grid-page: 12 equal columns inside 24px page padding.
    At 1440px this resolves to the 116px columns found in the live DOM. */
@@ -214,15 +269,17 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.2;
   text-wrap: balance;
+  font-family: var(--font-sans);
 }
 
 h1 {
   font-size: var(--t-h1);
 }
+
 /* Section headlines share the display size with the page title. */
 h2 {
   font-size: var(--t-h1);
@@ -238,40 +295,41 @@ p {
 
 .lead {
   font-size: var(--t-lead);
-  line-height: 1.35;
-  color: var(--muted);
+  line-height: 1.5;
+  color: var(--text-muted);
   max-width: 34ch;
+  font-family: var(--font-mono);
 }
 
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--t-micro);
   letter-spacing: 0.04em;
-  color: var(--muted);
+  color: var(--text-muted);
+  text-transform: uppercase;
 }
 
 .hairline {
   height: 1px;
   border: 0;
   margin: 0;
-  background: var(--hairline);
+  background: var(--border);
 }
+
 /* 5. Navigation --------------------------------------------------------- */
 .nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
+  z-index: var(--z-1000);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  /* The chrome keeps its own 32px inset — wider than the 24px page gutter,
-     measured off the reference: wordmark ink starts at x32, pills end at
-     x1408 on a 1440 viewport. */
   padding: var(--s-8);
   pointer-events: none;
+  background: transparent;
 }
 
 .nav > * {
@@ -282,13 +340,20 @@ p {
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
-  color: var(--ink);
+  color: var(--text-primary);
   transition: color var(--d-mid) var(--ease-brand), opacity var(--d-mid) var(--ease-brand);
 }
 
 .wordmark svg {
   height: 36px;
   width: auto;
+}
+
+.wordmark-text {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-weight: 700;
 }
 
 .model-switch {
@@ -311,9 +376,7 @@ p {
   border: 0.65px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--r-full);
   background: rgba(20, 20, 20, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: var(--ink-on-dark);
+  color: var(--text-primary);
   font-size: clamp(14px, 1.11vw, 16px);
   line-height: 1;
   white-space: nowrap;
@@ -328,13 +391,14 @@ p {
 
 .pill[aria-pressed="false"] {
   background: rgba(117, 117, 117, 0.14);
-  border-color: var(--hairline-strong);
-  color: var(--ink);
+  border-color: var(--border);
+  color: var(--text-primary);
 }
 
 .pill[aria-pressed="false"]:hover {
   background: rgba(117, 117, 117, 0.22);
 }
+
 /* Icon roll — the glyph rolls up on hover, a duplicate follows it in.
    Extracted from the live DOM: 360ms / 24px / cubic-bezier(.22,1,.36,1). */
 .icon-roll {
@@ -370,7 +434,7 @@ p {
 
 /* Inverted chrome over dark sections */
 .nav[data-invert="true"] .wordmark {
-  color: var(--ink-on-dark);
+  color: var(--text-primary);
 }
 
 .nav[data-invert="true"] .pill {
@@ -399,6 +463,7 @@ p {
 .nav[data-chrome="footer"] .model-switch {
   transform: translateY(var(--s-16));
 }
+
 /* 6. Hero — sticky, cinematic; the flow below scrolls over it ------------ */
 .hero {
   position: sticky;
@@ -406,7 +471,7 @@ p {
   z-index: 0;
   height: 100svh;
   overflow: hidden;
-  background: #7e8479;
+  background: var(--background);
 }
 
 .hero-media {
@@ -421,10 +486,7 @@ p {
   object-fit: cover;
 }
 
-/* Fallback backdrop when no video asset is present: a sun-washed street
-   palette in the same warm/desaturated key as the reference footage —
-   teal-slate architecture at the edges, a hot cream haze up the middle,
-   crowd silhouettes along the floor. */
+/* Fallback backdrop when no video asset is present */
 .hero-media--fallback {
   background:
     radial-gradient(34% 40% at 60% 16%, rgba(255, 250, 235, 0.92) 0%, rgba(255, 250, 235, 0) 72%),
@@ -434,16 +496,11 @@ p {
     linear-gradient(178deg, #56666a 0%, #7e8479 34%, #a2977f 62%, #5f5749 100%);
 }
 
-/* Foreground: an out-of-focus horizon mass, deliberately abstract. Faking
-   a crowd out of gradients reads as artefacts, so the placeholder commits
-   to a cinematic field and leaves the cube as the only subject. Drop the
-   real footage into `.hero-media` and this layer stops being visible. */
 .hero-media--fallback::after {
   content: "";
   position: absolute;
   inset: 0;
-  filter: blur(24px);
-  opacity: 0.7;
+  opacity: 0.4;
   background:
     radial-gradient(60% 26% at 20% 96%, rgba(34, 36, 34, 0.8), transparent 74%),
     radial-gradient(56% 22% at 78% 99%, rgba(46, 42, 36, 0.76), transparent 74%),
@@ -455,6 +512,7 @@ p {
   inset: 0;
   background: linear-gradient(180deg, rgba(20, 20, 20, 0.3) 0%, rgba(20, 20, 20, 0) 30%);
 }
+
 /* The vault cube — CSS 3D stand-in for the WebGL glass cube ------------- */
 .cube-stage {
   position: absolute;
@@ -475,13 +533,13 @@ p {
   /* 300px projects to a ~426px tall silhouette under the rotation below —
      the height the reference cube holds in both the hero and the footer
      (its projected *width* swings with the drift; its height does not). */
-  --cube: clamp(150px, 20.8vw, 300px);
+  --cube: clamp(150px, var(--cube-ratio), 300px);
   position: relative;
   width: var(--cube);
   height: var(--cube);
   transform-style: preserve-3d;
-  transform: rotateX(-24deg) rotateY(28deg);
-  animation: cube-drift 32s linear infinite;
+  transform: rotateX(var(--cube-rotate-x)) rotateY(var(--cube-rotate-y-start));
+  animation: cube-drift var(--cube-drift-duration) linear infinite;
   will-change: transform;
 }
 
@@ -519,16 +577,12 @@ p {
   transform: rotateX(-90deg) translateZ(calc(var(--cube) / 2));
   background: linear-gradient(160deg, rgba(160, 156, 148, 0.32), rgba(120, 118, 112, 0.28));
 }
-/* 7. Flow — the opaque light surface that scrolls over the hero ---------- */
+
+/* 7. Flow — the opaque surface that scrolls over the hero ---------- */
 .flow {
   position: relative;
   z-index: 1;
-  background:
-    radial-gradient(58% 52% at 2% 4%, var(--wash-cool) 0%, rgba(223, 240, 239, 0) 62%),
-    radial-gradient(72% 62% at 98% 92%, var(--wash-warm) 0%, rgba(247, 240, 220, 0) 64%),
-    radial-gradient(52% 44% at 62% 44%, var(--wash-neutral) 0%, rgba(242, 244, 234, 0) 72%),
-    var(--page);
-  background-attachment: fixed;
+  background: var(--background);
 }
 
 /* 8. Connect — "all in one chat" ---------------------------------------- */
@@ -553,23 +607,23 @@ p {
   border: 0;
   padding: 0;
   border-radius: var(--r-full);
-  background: rgba(20, 20, 20, 0.22);
+  background: rgba(255, 255, 255, 0.22);
   transition: width var(--d-slow) var(--ease-swipe),
     background-color var(--d-slow) var(--ease-swipe);
 }
 
 .dots button[aria-selected="true"] {
   width: 44px;
-  background: var(--ink);
+  background: var(--text-primary);
 }
 
 .connect-panel {
   display: grid;
   gap: var(--s-8);
   padding: var(--s-8);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-sm);
-  background: var(--card-veil);
+  border: 1px solid var(--border);
+  border-radius: var(--r-2xl);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -590,7 +644,7 @@ p {
 .connect-aside .step {
   font-family: var(--font-mono);
   font-size: var(--t-code);
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 .connect-aside .status {
@@ -606,14 +660,16 @@ p {
   font-size: var(--t-status);
   letter-spacing: -0.01em;
   padding-bottom: var(--s-4);
+  font-weight: 700;
 }
 
 .connect-aside .status .note {
   font-family: var(--font-mono);
   font-size: var(--t-micro);
-  color: var(--muted);
+  color: var(--text-muted);
   padding-top: var(--s-2);
 }
+
 /* Model chips ----------------------------------------------------------- */
 .chips {
   display: flex;
@@ -629,12 +685,10 @@ p {
   width: 48px;
   height: 32px;
   padding: 0;
-  border: 0.65px solid var(--hairline-strong);
+  border: 0.65px solid var(--border);
   border-radius: var(--r-full);
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
   transition: background-color var(--d-slow) var(--ease-swipe),
     border-color var(--d-slow) var(--ease-swipe), color var(--d-slow) var(--ease-swipe);
 }
@@ -645,9 +699,9 @@ p {
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: rgba(20, 20, 20, 0.5);
-  color: var(--ink-on-dark);
+  background: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--background);
 }
 
 /* Chat mock ------------------------------------------------------------- */
@@ -659,9 +713,9 @@ p {
   gap: var(--s-20);
   min-height: 300px;
   padding: var(--s-12) var(--s-4) var(--s-20);
-  border: 1px solid var(--card-border-ink);
-  border-radius: var(--r-lg);
-  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--surface);
   box-shadow: var(--shadow-panel);
 }
 
@@ -671,7 +725,8 @@ p {
   gap: var(--s-2);
   font-size: clamp(24px, 2.9vw, 48px);
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .chat-brand svg {
@@ -687,9 +742,9 @@ p {
   width: 100%;
   max-width: 520px;
   padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4);
-  border: 1px solid var(--card-border-ink);
+  border: 1px solid var(--border);
   border-radius: var(--r-full);
-  background: var(--card);
+  background: var(--background);
   box-shadow: var(--shadow-pill);
 }
 
@@ -699,6 +754,7 @@ p {
   height: 20px;
   opacity: 0.7;
 }
+
 .chat-input-scroll {
   flex: 1;
   min-width: 0;
@@ -707,7 +763,8 @@ p {
   font-size: var(--t-code);
   line-height: 1.4;
   white-space: nowrap;
-  color: var(--ink);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
 }
 
 @media (min-width: 64rem) {
@@ -736,7 +793,7 @@ p {
   border: 0;
   border-radius: var(--r-xl);
   background: var(--accent);
-  color: var(--ink-on-dark);
+  color: var(--text-primary);
   transition: opacity var(--d-fast) var(--ease-out);
 }
 
@@ -757,14 +814,14 @@ p {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
-  scrollbar-color: rgba(20, 20, 20, 0.2) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 .rail::-webkit-scrollbar {
   height: 4px;
 }
 .rail::-webkit-scrollbar-thumb {
-  background: rgba(20, 20, 20, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: var(--r-full);
 }
 
@@ -778,9 +835,9 @@ p {
   padding: var(--s-6);
   overflow: hidden;
   scroll-snap-align: center;
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: var(--card-veil);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -801,6 +858,7 @@ p {
   width: 8px;
   height: 8px;
   background: var(--brand-mark);
+  border-radius: 2px;
 }
 
 @media (min-width: 64rem) {
@@ -818,6 +876,7 @@ p {
   line-height: 1.4;
   white-space: nowrap;
   color: var(--brand-mark);
+  font-weight: 500;
 }
 
 .use-case__media {
@@ -825,10 +884,12 @@ p {
   flex: 1;
   min-height: 1px;
   overflow: hidden;
-  background: var(--card);
+  background: var(--surface);
+  border-radius: var(--r-sm);
 }
 
-.use-case__media img {
+.use-case__media img,
+.use-case__media video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -867,17 +928,15 @@ p {
   align-items: center;
   max-width: calc(100% - 32px);
   padding: 14px;
-  border: 0.634px solid #ffffff;
+  border: 0.634px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--r-xl);
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .bubble p {
   font-size: clamp(13px, 1.043vw, 20px);
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--text-primary);
 }
 @media (min-width: 64rem) {
   .bubble {
@@ -905,7 +964,7 @@ p {
 .use-case__caption {
   font-size: var(--t-body);
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 /* 10. Vault / security cards -------------------------------------------- */
@@ -926,30 +985,32 @@ p {
   flex-direction: column;
   gap: var(--s-6);
   padding: var(--s-6);
-  border: 1px solid var(--card-border-ink);
+  border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.62);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
 .card > p {
   font-size: var(--t-code);
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
 }
 
 .card__figure {
   display: grid;
   place-items: center;
   aspect-ratio: 1 / 1;
-  border: 1px solid var(--card-border);
-  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--r-sm);
 }
 
 .card__figure svg {
   width: 72%;
   height: auto;
-  color: rgba(20, 20, 20, 0.55);
+  color: rgba(255, 255, 255, 0.3);
 }
 
 /* 11. Audited by --------------------------------------------------------- */
@@ -964,9 +1025,9 @@ p {
   place-items: center;
   min-height: 128px;
   padding: var(--s-6);
-  border: 1px solid var(--card-border-ink);
+  border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 .logo-card span {
@@ -975,7 +1036,7 @@ p {
   font-size: clamp(20px, 1.8vw, 28px);
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 /* 12. Every app grid ----------------------------------------------------- */
@@ -1004,14 +1065,14 @@ p {
   place-items: center;
   aspect-ratio: 1 / 1;
   border-radius: var(--r-xl);
-  background: var(--tile);
-  color: rgba(20, 20, 20, 0.62);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.4);
   transition: background-color var(--d-mid) var(--ease-brand),
     transform var(--d-mid) var(--ease-brand);
 }
 
 .tile:hover {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.15);
   transform: translateY(-2px);
 }
 
@@ -1034,9 +1095,9 @@ p {
   flex-direction: column;
   gap: var(--s-8);
   padding: var(--s-5);
-  border: 1px solid var(--card-border-ink);
+  border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -1051,13 +1112,15 @@ p {
   font-family: var(--font-mono);
   font-weight: 400;
   font-size: var(--t-code);
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .numbered .chips {
   gap: var(--s-3);
   padding: var(--s-5);
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 /* Wider, softer chips in the numbered cards — the reference uses a
@@ -1068,6 +1131,7 @@ p {
   height: 40px;
   border-radius: var(--r-lg);
 }
+
 .split {
   display: grid;
   gap: var(--s-4);
@@ -1085,9 +1149,9 @@ p {
   flex-direction: column;
   gap: var(--s-6);
   padding: var(--s-4);
-  border: 1px solid var(--card-border-ink);
+  border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -1095,35 +1159,36 @@ p {
   font-size: var(--t-body);
   letter-spacing: -0.01em;
   padding-bottom: var(--s-4);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
 }
 
 .split__copy p {
   font-size: var(--t-lead);
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .split__copy footer {
   margin-top: auto;
   padding-top: var(--s-6);
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--border);
   font-size: var(--t-code);
-  color: var(--ink);
+  color: var(--text-primary);
 }
 
 .split__copy footer p + p {
   padding-top: var(--s-2);
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .split__media {
   position: relative;
   overflow: hidden;
   min-height: 320px;
-  border: 1px solid var(--card-border-ink);
+  border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: var(--card);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -1141,13 +1206,14 @@ p {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  background: var(--ink);
-  color: var(--ink-on-dark);
+  background: var(--background);
+  color: var(--text-primary);
 }
 
 .site-footer h2 {
   padding: var(--s-6) var(--page-pad) var(--s-6);
   max-width: 22ch;
+  font-weight: 700;
 }
 
 .footer-media {
@@ -1161,8 +1227,7 @@ p {
   content: "";
   position: absolute;
   inset: 0;
-  filter: blur(26px);
-  opacity: 0.75;
+  opacity: 0.5;
   background:
     radial-gradient(30% 44% at 78% 26%, rgba(226, 214, 190, 0.7), transparent 68%),
     radial-gradient(26% 40% at 16% 62%, rgba(30, 30, 32, 0.85), transparent 70%),
@@ -1192,21 +1257,25 @@ p {
   gap: var(--s-6);
   flex-wrap: wrap;
   font-size: var(--t-micro);
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--text-muted);
 }
 
 .footer-links a:hover {
-  color: var(--ink-on-dark);
+  color: var(--text-primary);
 }
 
 .footer-bar .wordmark {
-  color: var(--ink-on-dark);
+  color: var(--text-primary);
 }
 
 /* The closing lockup is the largest instance of the wordmark on the page —
    a 46px mark beside 48px type, measured off the reference footer. */
 .footer-bar .wordmark svg {
   height: 58px;
+}
+
+.footer-bar .wordmark-text {
+  font-size: 48px;
 }
 
 /* 15. Motion ------------------------------------------------------------- */
@@ -1218,10 +1287,10 @@ p {
 
 @keyframes cube-drift {
   from {
-    transform: rotateX(-24deg) rotateY(28deg);
+    transform: rotateX(var(--cube-rotate-x)) rotateY(var(--cube-rotate-y-start));
   }
   to {
-    transform: rotateX(-24deg) rotateY(388deg);
+    transform: rotateX(var(--cube-rotate-x)) rotateY(var(--cube-rotate-y-end));
   }
 }
 
@@ -1233,6 +1302,34 @@ p {
   50% {
     opacity: 1;
   }
+}
+
+@keyframes preloader-fade {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  animation: preloader-fade 0.6s var(--ease-brand) forwards;
+  animation-delay: 2.8s;
+}
+
+.preloader-video {
+  width: 213px;
+  height: 53px;
+  object-fit: contain;
 }
 
 .preloader-pulse {
@@ -1260,6 +1357,7 @@ p {
 .reveal[data-delay="3"] {
   transition-delay: 180ms;
 }
+
 /* 16. Accessibility & responsive ---------------------------------------- */
 .visually-hidden {
   position: absolute;
@@ -1317,16 +1415,6 @@ p {
 }
 
 /* 17. Details ------------------------------------------------------------ */
-.wordmark-text {
-  font-size: 32px;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.footer-bar .wordmark-text {
-  font-size: 48px;
-}
-
 .site-footer h2 {
   font-size: var(--t-h1);
   max-width: 20ch;
@@ -1334,15 +1422,23 @@ p {
 
 .numbered .chips {
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .numbered .chips .chip {
-  background: var(--card);
-  border-color: var(--card-border-ink);
+  background: var(--surface);
+  border-color: var(--border);
 }
 
 .hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.use-case-video {
   position: absolute;
   inset: 0;
   width: 100%;

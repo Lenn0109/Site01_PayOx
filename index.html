@@ -5,12 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PayBox — Connect your AI to your wallet, cards, &amp; credentials</title>
 <meta name="description" content="PayBox is the first non-custodial wallet your AI apps can operate on your behalf. Vault once, then grant any model, any chain, and any app scoped, revocable access.">
-<meta name="theme-color" content="#f7f8f5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23141414' d='M16 2l12 7v14l-12 7L4 23V9z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.6' d='M16 16l12-7M16 16v14M16 16L4 9'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M16 2l12 7v14l-12 7L4 23V9z'/%3E%3Cpath fill='none' stroke='%23141414' stroke-width='1.6' d='M16 16l12-7M16 16v14M16 16L4 9'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/sons-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/paybox.css">
 </head>
 <body>
+
+<!-- Preloader ----------------------------------------------------------- -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <video class="preloader-video" autoplay muted playsinline>
+    <source src="https://paybox.sh/preloader/paybox-logo-anim-hevc.mp4" type="video/mp4">
+  </video>
+</div>
 
 <!-- Icon sprite ------------------------------------------------------- -->
 <svg class="visually-hidden" aria-hidden="true" focusable="false">
@@ -115,11 +122,10 @@
   <section class="hero" id="hero" aria-label="PayBox">
     <h1 class="visually-hidden">PayBox — connect your AI to your wallet, cards, and credentials</h1>
 
-    <!-- Drop the reference footage in here when the asset is available:
-         <video class="hero-video" autoplay loop muted playsinline
-                poster="assets/img/hero-poster.webp">
-           <source src="assets/video/hero-cube.mp4" type="video/mp4">
-         </video> -->
+    <video class="hero-video" autoplay loop muted playsinline
+           poster="https://static.moonpay.com/media/paybox/images/hero/poster.webp">
+      <source src="https://static.moonpay.com/media/paybox/videos/hero/1080-cube.mp4" type="video/mp4">
+    </video>
     <div class="hero-media hero-media--fallback" aria-hidden="true"></div>
     <div class="hero-veil" aria-hidden="true"></div>
 
@@ -204,7 +210,10 @@
         <article class="use-case reveal">
           <div class="use-case__label"><i aria-hidden="true"></i><span>Dining</span></div>
           <div class="use-case__media">
-            <div class="ph ph--dining" aria-hidden="true"></div>
+            <video class="use-case-video" autoplay loop muted playsinline
+                   poster="assets/video/use-case-dining.svg">
+              <source src="https://paybox.sh/videos/chatgpt_paybox_connect.mp4" type="video/mp4">
+            </video>
             <div class="bubble bubble--tl"><p>Book a table for four at Carbone, Friday 8pm.</p></div>
           </div>
           <p class="use-case__caption">Reserves and pays the deposit with a scoped virtual card — you approve once, in chat.</p>
@@ -213,7 +222,10 @@
         <article class="use-case reveal" data-delay="1">
           <div class="use-case__label"><i aria-hidden="true"></i><span>Crypto</span></div>
           <div class="use-case__media">
-            <div class="ph ph--crypto" aria-hidden="true"></div>
+            <video class="use-case-video" autoplay loop muted playsinline
+                   poster="assets/video/use-case-crypto.svg">
+              <source src="https://paybox.sh/videos/chatgpt_paybox_connect.mp4" type="video/mp4">
+            </video>
             <div class="bubble bubble--tl"><p>Convert $1k of my USDC to ETH.</p></div>
           </div>
           <p class="use-case__caption">A policy-signed transaction — the private key never leaves MPC.</p>
@@ -222,7 +234,10 @@
         <article class="use-case reveal" data-delay="2">
           <div class="use-case__label"><i aria-hidden="true"></i><span>Travel</span></div>
           <div class="use-case__media">
-            <div class="ph ph--travel" aria-hidden="true"></div>
+            <video class="use-case-video" autoplay loop muted playsinline
+                   poster="assets/video/use-case-travel.svg">
+              <source src="https://paybox.sh/videos/chatgpt_paybox_connect.mp4" type="video/mp4">
+            </video>
             <div class="bubble bubble--tr"><p>Book the 9am SFO→JFK flight in my name.</p></div>
           </div>
           <p class="use-case__caption">Paid over x402 as travel services come online — new services every week.</p>
@@ -231,7 +246,10 @@
         <article class="use-case reveal" data-delay="3">
           <div class="use-case__label"><i aria-hidden="true"></i><span>Shopping</span></div>
           <div class="use-case__media">
-            <div class="ph ph--shopping" aria-hidden="true"></div>
+            <video class="use-case-video" autoplay loop muted playsinline
+                   poster="assets/video/use-case-shopping.svg">
+              <source src="https://paybox.sh/videos/chatgpt_paybox_connect.mp4" type="video/mp4">
+            </video>
             <div class="bubble bubble--bl"><p>Reorder the running shoes I bought in March, half size up.</p></div>
           </div>
           <p class="use-case__caption">Pays with a one-time virtual card scoped to the merchant &amp; amount.</p>
@@ -240,7 +258,10 @@
         <article class="use-case reveal" data-delay="3">
           <div class="use-case__label"><i aria-hidden="true"></i><span>Agents</span></div>
           <div class="use-case__media">
-            <div class="ph ph--agents" aria-hidden="true"></div>
+            <video class="use-case-video" autoplay loop muted playsinline
+                   poster="assets/video/use-case-agents.svg">
+              <source src="https://paybox.sh/videos/chatgpt_paybox_connect.mp4" type="video/mp4">
+            </video>
             <div class="bubble bubble--tr"><p>Research competitors — spend up to $5 on search and scraping.</p></div>
           </div>
           <p class="use-case__caption">The agent pays per call from your wallet. No API key to vault, a cap you set.</p>

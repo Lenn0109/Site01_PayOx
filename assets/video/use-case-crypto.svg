@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 680">
+  <rect width="464" height="680" fill="url(#grad)"/>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8cfc2"/>
+      <stop offset="52%" stop-color="#b98f6d"/>
+      <stop offset="100%" stop-color="#7c5a44"/>
+    </linearGradient>
+  </defs>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="rgba(0,0,0,0.3)" font-size="24" font-family="sans-serif">Crypto</text>
+</svg>

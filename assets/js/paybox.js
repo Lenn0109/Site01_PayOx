@@ -5,6 +5,15 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* Config constants (mirror CSS custom properties) */
+  var REVEAL_ROOT_MARGIN_BOTTOM = "-12%";
+  var NAV_INVERT_ROOT_MARGIN = "-104px 0px -100% 0px";
+  var TYPING_SPEED_MS = 34;
+  var SLIDE_INTERVAL_MS = 5600;
+  var PRELOADER_FADE_DELAY_MS = 3400;
+  var REVEAL_THRESHOLD = 0.15;
+  var CONNECT_INTERSECT_THRESHOLD = 0.25;
+
   /* 1. Scroll reveals --------------------------------------------------- */
   function initReveals() {
     var items = document.querySelectorAll(".reveal");
@@ -25,7 +34,7 @@
           }
         });
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.15 }
+      { rootMargin: "0px 0px " + REVEAL_ROOT_MARGIN_BOTTOM + " 0px", threshold: REVEAL_THRESHOLD }
     );
 
     items.forEach(function (el) {
@@ -68,7 +77,7 @@
         });
         apply();
       },
-      { rootMargin: "-104px 0px -100% 0px" }
+      { rootMargin: NAV_INVERT_ROOT_MARGIN }
     );
 
     if (flow) io.observe(flow);
@@ -127,13 +136,13 @@
       typer = window.setInterval(function () {
         typed.textContent = text.slice(0, ++i);
         if (i >= text.length) window.clearInterval(typer);
-      }, 34);
+      }, TYPING_SPEED_MS);
     }
     function play() {
       stop();
       timer = window.setInterval(function () {
         render(index + 1);
-      }, 5600);
+      }, SLIDE_INTERVAL_MS);
     }
 
     function stop() {
@@ -173,7 +182,7 @@
             else stop();
           });
         },
-        { threshold: 0.25 }
+        { threshold: CONNECT_INTERSECT_THRESHOLD }
       ).observe(panel);
     } else {
       play();
@@ -191,7 +200,18 @@
     });
   }
 
+  /* 0. Preloader -------------------------------------------------------- */
+  function initPreloader() {
+    var preloader = document.getElementById("preloader");
+    if (!preloader) return;
+    /* The CSS animation hides it after 2.8s; remove from DOM after fade. */
+    setTimeout(function () {
+      preloader.remove();
+    }, PRELOADER_FADE_DELAY_MS);
+  }
+
   /* 5. Boot ------------------------------------------------------------- */
+  initPreloader();
   initReveals();
   initNavInvert();
   initConnect();
